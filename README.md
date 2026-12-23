@@ -1,6 +1,6 @@
 <!-- Design follows my portfolio: beige canvas, black ink, one yellow accent, Schibsted Grotesk + Hanken Grotesk. -->
 
-<img src="assets/header.svg" width="100%" alt="Muhammad Hamza: AI Researcher & Engineer. Researching Intelligent Systems. 1 publication (IBCAST 2026, accepted), 3 projects. B.S. Artificial Intelligence, FAST-NUCES Islamabad, expected May 2027.">
+<img src="assets/header.svg" width="100%" alt="Muhammad Hamza: AI Researcher & Engineer. Researching Intelligent Systems. 1 publication (IBCAST 2026, published), 4 projects. B.S. Artificial Intelligence, FAST-NUCES Islamabad, expected May 2027.">
 
 <p>
   <a href="mailto:hamza35502@gmail.com"><img src="https://img.shields.io/badge/Email-FFFF23?style=for-the-badge&logo=gmail&logoColor=000000" alt="Email"></a>
@@ -8,7 +8,7 @@
   <a href="https://hamza0590.vercel.app"><img src="https://img.shields.io/badge/Portfolio-EBEADA?style=for-the-badge" alt="Portfolio"></a>
 </p>
 
-Undergraduate AI researcher at FAST-NUCES Islamabad working across **computer vision**, **NLP** and **agentic systems**, with an accepted IBCAST 2026 paper.
+Undergraduate AI researcher at FAST-NUCES Islamabad working across **computer vision**, **NLP** and **agentic systems**, with a published IBCAST 2026 paper.
 
 It started with machines that could hold a conversation with people. I wanted to know how they worked, and the work below is where that question took me.
 
@@ -24,7 +24,7 @@ Papers and ongoing research in computer vision, medical imaging and machine lear
 
 ### Feature-Level Fusion of Complementary Vision Transformers for Generalizable Medical Image Classification
 
-Hassan Abdullah, **Muhammad Hamza**, Muhammad Ibrahim, Dr. Qurat Ul Ain · *IBCAST 2026* · **Accepted**
+Hassan Abdullah, **Muhammad Hamza**, Muhammad Ibrahim, Dr. Qurat Ul Ain · *IBCAST 2026* · **Published**
 
 <img src="assets/research-vit-fusion.png" width="100%" alt="Fusion architecture: an input image goes through three frozen backbones (MedViT2, MedFormer and DeiT); each feature vector passes through its own linear projection layer, the projected vectors are concatenated into one 768-dimensional vector, and a shared classifier makes the prediction.">
 
@@ -32,15 +32,15 @@ Fuses three frozen Vision Transformer backbones and trains only **0.75%** of the
 
 **My part:** led the ablation study across 7 backbone configurations and the cross-domain evaluation on 4 MedMNIST benchmarks.
 
-[Code →](https://github.com/Hamza0590/Feature_Level_Fusion_of_Vision_Transformers)
+[Paper →](https://ieeexplore.ieee.org/document/11762079) · [Code →](https://github.com/Hamza0590/Feature_Level_Fusion_of_Vision_Transformers)
 
-### Resource- and Contention-Aware Edge Triage for Astronomical Transients · *ongoing*
+### Resource- and Contention-Aware Edge Triage for Astronomical Transients · *archived*
 
 <img src="assets/work-edge-astronomical-triage.png" width="100%" alt="Diagram: a stream of candidates enters a model tier (Tiny, Medium, Large); each candidate is then discarded, compressed or transmitted.">
 
 An edge system that decides, under limited compute, which model tier screens each astronomical transient candidate, how many inferences run at once, and whether the data is discarded, compressed or transmitted. A Tiny/Medium/Large CNN family classifies real versus bogus candidates from MeerCRAB/MeerLICHT cutouts; a resource-aware scheduler picks the tier and concurrency, and MC-dropout uncertainty escalates ambiguous candidates.
 
-**Status:** in implementation. Results will be added once the experiments are complete.
+**Status:** no longer in development; no results are reported.
 **My part:** literature review, code and system review.
 
 `Python` `PyTorch` `NumPy` `pandas` `scikit-learn` · [Code →](https://github.com/Hamza0590/Edge_Triage_System)
@@ -63,6 +63,18 @@ Turns a plain-English or Urdu description of income into a full Pakistani income
 - Reads salary slips, withholding certificates and challans through a vision model, and shows the full reasoning trace in a live panel.
 
 `LangGraph` `LiteLLM` `Groq LLaMA 3.3 70B` `FastAPI` `Pydantic` `Supabase` `React` · Solo · [Code →](https://github.com/Hamza0590/fbr-taxation-agent)
+
+### Wheat Advisor — RAG Assistant in English and Urdu
+
+<img src="assets/work-wheat-advisory-rag.png" width="100%" alt="Diagram: a question in English or Urdu searches a set of passages; two passages are kept, and the result is either an answer with a citation or a not-found reply.">
+
+Answers wheat-farming questions asked in English or Urdu from a small sourced knowledge base, cites the passages it used, and says so when the evidence is not there. Runs fully locally.
+
+- **Grounded or silent:** a similarity threshold for each script blocks weak evidence, and sentences without a valid citation are removed by code.
+- **Measured against no retrieval:** on a six-question test, answers matched the knowledge base on **6/6** with RAG and **0/6** for the same Llama 3.1 8B alone. Six questions show the behaviour, not general accuracy.
+- **Embeddings chosen on a dev set:** bge-m3 ranked the right passage first for 10/10 English and 10/10 Urdu questions.
+
+`LangChain` `ChromaDB` `Ollama` `Llama 3.1 8B` `bge-m3` `Streamlit` · Solo, with AI coding assistance
 
 ### Glacial Lake Semantic Segmentation — Reproduction Study
 
@@ -118,6 +130,8 @@ Internships across computer vision research and applied AI engineering.
 <img src="https://img.shields.io/badge/LiteLLM-EBEADA?style=flat-square" alt="LiteLLM">
 <img src="https://img.shields.io/badge/Groq-EBEADA?style=flat-square" alt="Groq">
 <img src="https://img.shields.io/badge/FAISS-EBEADA?style=flat-square" alt="FAISS">
+<img src="https://img.shields.io/badge/ChromaDB-EBEADA?style=flat-square" alt="ChromaDB">
+<img src="https://img.shields.io/badge/Ollama-EBEADA?style=flat-square" alt="Ollama">
 <img src="https://img.shields.io/badge/IBM%20Watson%20Assistant-EBEADA?style=flat-square" alt="IBM Watson Assistant">
 
 **Computer Vision**
@@ -129,6 +143,7 @@ Internships across computer vision research and applied AI engineering.
 **Backend & Deployment**
 <img src="https://img.shields.io/badge/FastAPI-EBEADA?style=flat-square&logo=fastapi&logoColor=000000" alt="FastAPI">
 <img src="https://img.shields.io/badge/Pydantic-EBEADA?style=flat-square&logo=pydantic&logoColor=000000" alt="Pydantic">
+<img src="https://img.shields.io/badge/Streamlit-EBEADA?style=flat-square" alt="Streamlit">
 <img src="https://img.shields.io/badge/React-EBEADA?style=flat-square&logo=react&logoColor=000000" alt="React">
 <img src="https://img.shields.io/badge/Supabase-EBEADA?style=flat-square&logo=supabase&logoColor=000000" alt="Supabase">
 <img src="https://img.shields.io/badge/Azure-EBEADA?style=flat-square" alt="Azure">
