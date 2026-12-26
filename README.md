@@ -1,6 +1,6 @@
 <!-- Design follows my portfolio: beige canvas, black ink, one yellow accent, Schibsted Grotesk + Hanken Grotesk. -->
 
-<img src="assets/header.svg" width="100%" alt="Muhammad Hamza: AI Researcher & Engineer. Researching Intelligent Systems. 1 publication (IBCAST 2026, published), 4 projects. B.S. Artificial Intelligence, FAST-NUCES Islamabad, expected May 2027.">
+<img src="assets/header.svg" width="100%" alt="Muhammad Hamza: AI Researcher & Engineer. Researching Intelligent Systems. 1 publication (IBCAST 2026, published), 8 projects. B.S. Artificial Intelligence, FAST-NUCES Islamabad, expected May 2027.">
 
 <p>
   <a href="mailto:hamza35502@gmail.com"><img src="https://img.shields.io/badge/Email-FFFF23?style=for-the-badge&logo=gmail&logoColor=000000" alt="Email"></a>
@@ -51,6 +51,46 @@ An edge system that decides, under limited compute, which model tier screens eac
 
 AI systems and research projects, from agentic retrieval to remote-sensing segmentation and edge AI.
 
+### FedFog-ADD: Hierarchical Federated Learning for Audio Deepfake Detection
+
+<img src="assets/work-fedfog-add.png" width="100%" alt="Diagram: four groups of five devices each send updates to their own fog node, and the four fog nodes send updates to one cloud.">
+
+A simulated device, fog and cloud system that trains audio deepfake detectors together without sharing voice recordings.
+
+- **Setup:** 20 simulated devices, 4 fog nodes and 1 cloud, where each region sees different fake-voice generators.
+- Cut error (EER) on unseen attacks from **5.07%** with region-only training to **0.32%**, with **100x** fewer cloud bytes than flat FedAvg at similar error (0.28%).
+- Each update is **8.2 KB**, 42x smaller than a full AASIST-L update, because only a linear head on a frozen XLS-R model is trained.
+- **Limits:** a simulation on one PC, and the region with the most different fakes still has the highest error.
+
+`PyTorch` `Hugging Face Transformers` `Docker` `FastAPI` `React` · Led the three-person team
+
+### Stale Derived Work in Multi-Agent LLM Software Teams · *ongoing*
+
+<img src="assets/work-stale-derived-work-agent-teams.png" width="100%" alt="Diagram: an old decision is replaced by a new one; the database code is updated, while the API code and the tests stay stale.">
+
+A benchmark showing that LLM agent teams can know every current decision yet leave code built on the old one unchanged.
+
+- **Scale:** 6 Python projects, 24 decision changes, 54 runs and 1,305 labelled functions on qwen3-coder:30b.
+- With fact memory, agents answered **100%** of questions about the decisions but left **65%** of affected code outdated.
+- Assigning each change to every code owner cut that to **11%**, at about twice the tokens and time.
+- Teammates' code stayed outdated more often than the notified agent's own (81% vs 35% with fact memory), partly because it sits deeper in the call graph.
+- **Limits:** small projects and one local model. In earlier pilots, Claude Haiku 5.5 left nothing outdated.
+
+`Python` `LiteLLM` `Ollama` `pytest` `Git` · Did all the work in a three-person course team
+
+### Read, Then Verify: Receipt Forgery Detection
+
+<img src="assets/work-read-then-verify.png" width="100%" alt="Diagram: a receipt is read by two separate readers, an arithmetic check compares the amounts, and the result is either edited or OK.">
+
+Reads the amounts on a receipt with two models, then checks the arithmetic in code to catch edited amounts.
+
+- Caught **73.1%** of AI-edited receipts from an unseen source (57 of 78), against **15.4%** for the best pixel-based detector at the same false-alarm rate (7.5%).
+- Caught **91-94%** of controlled edits on the main dataset, against 17-24%.
+- Evaluated on 2,145 held-out images from four sources.
+- **Limits:** it cannot see edits that keep the sums consistent, or changes to names.
+
+`PyTorch` `Qwen2.5-VL` `LoRA` `Donut` `Hugging Face Transformers` · Led the two-person team
+
 ### Tax Sathi — Agentic Tax Assistant for Pakistan
 
 <img src="assets/work-fbr-taxation-agentic-system.png" width="100%" alt="Diagram: a chat message flows through four stages (extract, retrieve, interpret, calculate) into a result citing law sections.">
@@ -63,6 +103,18 @@ Turns a plain-English or Urdu description of income into a full Pakistani income
 - Reads salary slips, withholding certificates and challans through a vision model, and shows the full reasoning trace in a live panel.
 
 `LangGraph` `LiteLLM` `Groq LLaMA 3.3 70B` `FastAPI` `Pydantic` `Supabase` `React` · Solo · [Code →](https://github.com/Hamza0590/fbr-taxation-agent)
+
+### Delphi: Novels to Audiobooks of Any Length · *final year project, ongoing*
+
+<img src="assets/work-delphi.png" width="100%" alt="Diagram: a book is split into chapters, scenes and characters; the audiobook step after that is dashed because it is not built yet.">
+
+Aims to turn a novel into an audiobook of the length the listener chooses, keeping the main plot.
+
+- **Working now:** upload a book, follow its processing live, and explore the chapters, scenes and characters found in it.
+- A FastAPI service connects the web app to the team's Qwen3-8B text pipeline, running on a local GPU.
+- **Still to build:** shortening the story and generating the audio.
+
+`Next.js` `TypeScript` `Python` `FastAPI` `Ollama` · Designed the web app and the service, in a team of three
 
 ### Wheat Advisor — RAG Assistant in English and Urdu
 
@@ -97,6 +149,10 @@ Every deviation from the paper is documented with its reason. Lead developer in 
 <img src="assets/03-experience.svg" width="100%" alt="03 · Experience: Where I've Worked">
 
 Internships across computer vision research and applied AI engineering.
+
+**AI Intern, Research and Development** · Taleemabad · Islamabad · *Dec 2026 – Present*
+- Researching offline AI tools for education in schools with limited internet access.
+- Exploring small language models that run locally, without depending on a cloud connection.
 
 **Computer Vision Research Intern** · SYSTEMS · Islamabad · *Jul – Aug 2026*
 - Reproduced a supervisor-authored paper's architecture in PyTorch and fine-tuned SAM's mask decoder on the Massachusetts Buildings Dataset, raising mean IoU from **0.169 to 0.679** (4.02×) over zero-shot.
@@ -146,6 +202,7 @@ Internships across computer vision research and applied AI engineering.
 <img src="https://img.shields.io/badge/Streamlit-EBEADA?style=flat-square" alt="Streamlit">
 <img src="https://img.shields.io/badge/React-EBEADA?style=flat-square&logo=react&logoColor=000000" alt="React">
 <img src="https://img.shields.io/badge/Supabase-EBEADA?style=flat-square&logo=supabase&logoColor=000000" alt="Supabase">
+<img src="https://img.shields.io/badge/Docker-EBEADA?style=flat-square&logo=docker&logoColor=000000" alt="Docker">
 <img src="https://img.shields.io/badge/Azure-EBEADA?style=flat-square" alt="Azure">
 <img src="https://img.shields.io/badge/Azure%20DevOps-EBEADA?style=flat-square" alt="Azure DevOps">
 <img src="https://img.shields.io/badge/GitHub%20Actions-EBEADA?style=flat-square&logo=githubactions&logoColor=000000" alt="GitHub Actions">
